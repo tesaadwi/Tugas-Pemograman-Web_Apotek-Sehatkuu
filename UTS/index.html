@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apotek Sehat Farma</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="light">
+
+<header class="header">
+    <nav class="navbar">
+        <div class="logo">Apotek Sehatku</div>
+        <ul class="nav-links">
+            <li><a href="#beranda" class="active">Beranda</a></li>
+            <li><a href="#tentang">Tentang Kami</a></li>
+            <li><a href="#lokasi">Kontak</a></li>
+        </ul>
+
+        <button id="themeBtn" class="theme-btn">🌙</button>
+    </nav>
+
+    <section id="beranda" class="hero-section">
+        <div class="hero-text">
+            <h1>Apotek Modern & Lengkap</h1>
+            <p>Kebutuhan Obat & Kesehatan Terpercaya</p>
+        </div>
+    </section>
+</header>
+
+
+<!-- PRODUK -->
+<section class="produk-section" id="produk">
+    <h2>Daftar Produk</h2>
+    <div class="produk-container" id="produkList"></div>
+</section>
+
+
+<!-- KERANJANG -->
+<section class="keranjang-section">
+    <h2>Keranjang Belanja</h2>
+    <div class="keranjang-box">
+        <ul id="keranjangItems"></ul>
+        <h3>Total: Rp <span id="total">0</span></h3>
+        <button id="checkoutBtn" class="checkout-btn">Bayar Sekarang</button>
+    </div>
+</section>
+
+
+<!-- TENTANG -->
+<section class="tentang-section" id="tentang">
+    <h2>Tentang Kami</h2>
+    <p>Apotek Sehatku menyediakan obat, vitamin, dan alat kesehatan berkualitas dengan pelayanan cepat dan ramah. Kami berkomitmen menjadi mitra kesehatan terpercaya keluarga Indonesia.</p>
+</section>
+
+
+<section id="lokasi" style="padding:50px;">
+    <h2 style="text-align:center; margin-bottom:15px;">Lokasi & Kontak</h2>
+
+    <div style="display:flex; gap:30px; justify-content:center; flex-wrap:wrap;">
+
+        <!-- GOOGLE MAPS -->
+        <iframe 
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3957.399603572356!2d112.73205777357185!3d-7.3089246718567935!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2dd7fb75b88b6079%3A0x5353bfe87077df51!2sRoyal%20Plaza!5e0!3m2!1sid!2sid!4v1763815991328!5m2!1sid!2sid"
+            width="350" height="300" style="border-radius:12px; border:0;" loading="lazy">
+        </iframe>
+
+        <!-- INFO KONTAK -->
+        <div style="max-width:350px;">
+            <h3>Kontak Kami</h3>
+            <p>📍 Jl. Kesehatan No. 1927 - Surabaya</p>
+            <p>📞 0821-3523-51690</p>
+            <p>📧 apoteksehatku@gmail.com</p>
+
+            <a href="https://wa.me/089609036954?text=Halo%20Apotek%2C%20saya%20ingin%20bertanya%20produk."
+               target="_blank"
+               style="display:block; margin-top:10px; background:#25D366; padding:12px; text-align:center; border-radius:10px; color:white; font-weight:bold;">
+               💬 Chat via WhatsApp
+            </a>
+        </div>
+
+        <!-- FORM SARAN -->
+        <form id="formSaran" style="max-width:350px; background:var(--card); padding:20px; border-radius:12px; box-shadow:0 4px 10px rgba(0,0,0,0.1);">
+            <h3 style="margin-bottom:10px;">Kirim Saran</h3>
+            
+            <label>Nama</label>
+            <input type="text" required style="width:100%; padding:10px; margin:5px 0; border-radius:6px;">
+
+            <label>Email</label>
+            <input type="email" required style="width:100%; padding:10px; margin:5px 0; border-radius:6px;">
+
+            <label>Pesan</label>
+            <textarea rows="4" required style="width:100%; padding:10px; border-radius:6px;"></textarea>
+
+            <button type="submit"
+                style="margin-top:10px; width:100%; padding:10px; background:var(--primary); color:white; border:none; border-radius:8px; font-weight:bold;">
+                Kirim
+            </button>
+        </form>
+    </div>
+</section>
+
+
+
+
+<!-- FOOTER -->
+<footer class="footer" id="kontak">
+    <h2>Apotek Sehatku</h2>
+    <p>© 2025 Apotek Sehatku</p>
+</footer>
+
+
+<script src="script.js"></script>
+
+<!-- SCRIPT FORM -->
+<script>
+document.getElementById("formSaran").addEventListener("submit", function(e){
+    e.preventDefault();
+    alert("Terima kasih! Saran Anda sudah kami terima 😊");
+    this.reset();
+});
+</script>
+
+</body>
+</html>
