@@ -1,75 +1,243 @@
-/* FONT & RESET */
-*{margin:0;padding:0;box-sizing:border-box;font-family:"Poppins",sans-serif;}
+/* =========================================================
+   RESET & FONT
+========================================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
 
-body.light { --bg:#f6fcff; --text:#1f1f1f; --card:#fff; --primary:#208c63; }
-body.dark { --bg:#0d1117; --text:#e8e8e8; --card:#161b22; --primary:#49c18f; }
+/* =========================================================
+   THEME VARIABLES
+========================================================= */
+body.light {
+    --bg: #f6fcff;
+    --text: #1f1f1f;
+    --card: #ffffff;
+    --primary: #208c63;
+}
 
-body { background:var(--bg); color:var(--text); transition:0.3s; }
+body.dark {
+    --bg: #0d1117;
+    --text: #e8e8e8;
+    --card: #161b22;
+    --primary: #49c18f;
+}
 
-/* NAVBAR */
+body {
+    background: var(--bg);
+    color: var(--text);
+    transition: 0.3s ease;
+}
+
+/* =========================================================
+   NAVBAR
+========================================================= */
 .navbar {
-    position:absolute; top:0; width:100%;
-    padding:18px 50px;
-    display:flex; justify-content:space-between; align-items:center;
-    color:white; z-index:10;
+    position: absolute;
+    top: 0;
+    width: 100%;
+    padding: 18px 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: white;
+    z-index: 10;
 }
-.logo { font-size:22px; font-weight:700; }
-.nav-links { display:flex; gap:30px; list-style:none; }
+
+.logo {
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+    list-style: none;
+}
+
 .nav-links a {
-    text-decoration:none; font-weight:600; color:white; transition:0.3s;
+    text-decoration: none;
+    font-weight: 600;
+    color: white;
+    transition: 0.3s;
 }
-.nav-links a:hover, .nav-links .active { color:#e1ffef; }
+
+.nav-links a:hover,
+.nav-links .active {
+    color: #e1ffef;
+}
 
 .theme-btn {
-    background:none; border:none; font-size:25px; cursor:pointer; color:white;
+    background: none;
+    border: none;
+    font-size: 25px;
+    cursor: pointer;
+    color: white;
 }
 
-/* HERO */
+/* Login Button in Navbar */
+.login-btn {
+    background: var(--primary);
+    color: white;
+    padding: 8px 14px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.logout-btn {
+    background: crimson;
+    color: white;
+    padding: 8px 14px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+/* =========================================================
+   HERO SECTION
+========================================================= */
 .hero-section {
-    height:50vh;
-    background:url("gambar/apotek.jpeg") center/cover no-repeat;
-    display:flex; align-items:center; justify-content:center;
-    position:relative;
+    height: 50vh;
+    background: url("gambar/apotek.jpeg") center/cover no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
 }
+
 .hero-section::before {
-    content:""; position:absolute; inset:0;
-    background:rgba(0,0,0,0.45);
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
 }
+
 .hero-text {
-    z-index:5; text-align:center; color:white;
+    z-index: 5;
+    text-align: center;
+    color: white;
 }
-.hero-text h1 { font-size:55px; font-weight:700; }
 
-/* PRODUK */
-.produk-section { padding:60px 80px; }
-.produk-section h2 { text-align:center; font-size:32px; margin-bottom:25px; }
+.hero-text h1 {
+    font-size: 55px;
+    font-weight: 700;
+}
+
+/* =========================================================
+   PRODUK
+========================================================= */
+.produk-section {
+    padding: 60px 80px;
+}
+
+.produk-section h2 {
+    text-align: center;
+    font-size: 32px;
+    margin-bottom: 25px;
+}
+
 .produk-container {
-    display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:25px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
 }
+
 .produk-card {
-    background:var(--card); border-radius:16px; padding:15px; text-align:center;
-    box-shadow:0 6px 18px rgba(0,0,0,0.22); transition:0.25s;
+    background: var(--card);
+    border-radius: 16px;
+    padding: 15px;
+    text-align: center;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+    transition: 0.25s ease;
 }
-.produk-card:hover { transform:translateY(-8px); }
-.produk-card img { width:100%; height:200px; border-radius:14px; object-fit:cover; }
+
+.produk-card:hover {
+    transform: translateY(-8px);
+}
+
+.produk-card img {
+    width: 100%;
+    height: 200px;
+    border-radius: 14px;
+    object-fit: cover;
+}
+
 .btn-add {
-    margin-top:10px; background:var(--primary); color:white; border:none;
-    padding:10px 15px; border-radius:10px; cursor:pointer; font-weight:600; width:100%;
+    margin-top: 10px;
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 600;
+    width: 100%;
 }
 
-/* KERANJANG */
-.keranjang-section h2 { text-align:center; margin-top:40px; }
+/* =========================================================
+   KERANJANG
+========================================================= */
+.keranjang-section h2 {
+    text-align: center;
+    margin-top: 40px;
+}
+
 .keranjang-box {
-    max-width:600px; margin:20px auto; background:var(--card); padding:20px;
-    border-radius:16px; box-shadow:0 6px 18px rgba(0,0,0,0.22);
+    max-width: 600px;
+    margin: 20px auto;
+    background: var(--card);
+    padding: 20px;
+    border-radius: 16px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
 }
+
 .checkout-btn {
-    width:100%; padding:12px; background:var(--primary); border:none;
-    border-radius:12px; color:white; font-size:18px; cursor:pointer; font-weight:700;
+    width: 100%;
+    padding: 12px;
+    background: var(--primary);
+    border: none;
+    border-radius: 12px;
+    color: white;
+    font-size: 18px;
+    cursor: pointer;
+    font-weight: 700;
 }
 
-/* TENTANG KAMI */
-.tentang-section { padding:60px 80px; text-align:center; font-size:18px; }
+/* =========================================================
+   RIWAYAT PEMBELIAN (BARU)
+========================================================= */
+.riwayat-section {
+    padding: 60px 80px;
+}
 
-/* FOOTER */
-.footer { text-align:center; padding:40px; margin-top:30px; }
+.riwayat-card {
+    background: var(--card);
+    padding: 15px;
+    margin-bottom: 15px;
+    border-radius: 14px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.18);
+}
+
+/* =========================================================
+   TENTANG KAMI
+========================================================= */
+.tentang-section {
+    padding: 60px 80px;
+    text-align: center;
+    font-size: 18px;
+}
+
+/* =========================================================
+   FOOTER
+========================================================= */
+.footer {
+    text-align: center;
+    padding: 40px;
+    margin-top: 30px;
+    opacity: 0.7;
+}

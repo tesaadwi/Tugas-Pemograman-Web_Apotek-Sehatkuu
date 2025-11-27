@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Apotek Sehat Farma</title>
+    <title>Apotek Sehatku</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body class="light">
@@ -44,6 +44,40 @@
         <h3>Total: Rp <span id="total">0</span></h3>
         <button id="checkoutBtn" class="checkout-btn">Bayar Sekarang</button>
     </div>
+</section>
+
+
+<!-- LOGIN SECTION HARUS DI SINI -->
+<section id="loginSection" style="padding:40px; text-align:center;">
+    <h2>Login Pengguna</h2>
+
+    <div style="max-width:350px; margin:auto; background:var(--card); padding:20px; border-radius:12px;">
+        <label>Email</label>
+        <input id="loginEmail" type="email" style="width:100%; padding:10px; margin:5px 0; border-radius:6px;">
+
+        <label>Password</label>
+        <input id="loginPass" type="password" style="width:100%; padding:10px; margin:5px 0; border-radius:6px;">
+
+        <button onclick="loginUser()" 
+            style="width:100%; margin-top:10px; padding:10px; background:var(--primary); color:white; border:none; border-radius:8px; font-weight:bold;">
+            Login
+        </button>
+    </div>
+</section>
+
+<!-- USER INFO -->
+<section id="userInfo" style="display:none; padding:30px; text-align:center;">
+    <h3>Selamat Datang, <span id="userEmailDisplay"></span></h3>
+    <button onclick="logoutUser()" 
+        style="margin-top:10px; padding:10px 20px; background:#e74c3c; color:white; border:none; border-radius:8px;">
+        Logout
+    </button>
+</section>
+
+<!-- RIWAYAT PEMBELIAN -->
+<section id="riwayatSection" style="padding:40px; display:none;">
+    <h2>Riwayat Pembelian</h2>
+    <ul id="riwayatList" style="max-width:500px; margin:auto;"></ul>
 </section>
 
 
@@ -101,8 +135,6 @@
 </section>
 
 
-
-
 <!-- FOOTER -->
 <footer class="footer" id="kontak">
     <h2>Apotek Sehatku</h2>
@@ -112,7 +144,91 @@
 
 <script src="script.js"></script>
 
-<!-- SCRIPT FORM -->
+<script>
+// ====================== LOGIN ==========================
+function loginUser() {
+    let email = document.getElementById("loginEmail").value;
+    let pass = document.getElementById("loginPass").value;
+
+    if (email === "" || pass === "") {
+        alert("Email & password harus diisi");
+        return;
+    }
+
+    localStorage.setItem("userLogin", email);
+
+    document.getElementById("loginSection").style.display = "none";
+    document.getElementById("userInfo").style.display = "block";
+    document.getElementById("userEmailDisplay").innerText = email;
+
+    alert("Login berhasil!");
+}
+
+function logoutUser() {
+    localStorage.removeItem("userLogin");
+    alert("Logout berhasil!");
+
+    document.getElementById("loginSection").style.display = "block";
+    document.getElementById("userInfo").style.display = "none";
+    document.getElementById("riwayatSection").style.display = "none";
+}
+
+window.onload = () => {
+    let user = localStorage.getItem("userLogin");
+    if (user) {
+        document.getElementById("loginSection").style.display = "none";
+        document.getElementById("userInfo").style.display = "block";
+        document.getElementById("userEmailDisplay").innerText = user;
+        showRiwayat();
+    }
+};
+
+
+// ====================== RIWAYAT PEMBELIAN ==========================
+function simpanRiwayat(total) {
+    let data = JSON.parse(localStorage.getItem("riwayatBelanja")) || [];
+
+    let item = {
+        tanggal: new Date().toLocaleString(),
+        total: total
+    };
+
+    data.push(item);
+    localStorage.setItem("riwayatBelanja", JSON.stringify(data));
+}
+
+function showRiwayat() {
+    let riwayat = JSON.parse(localStorage.getItem("riwayatBelanja")) || [];
+    let list = document.getElementById("riwayatList");
+
+    list.innerHTML = "";
+
+    riwayat.forEach(r => {
+        let li = document.createElement("li");
+        li.style.marginBottom = "8px";
+        li.innerHTML = `${r.tanggal} — Total: Rp ${r.total}`;
+        list.appendChild(li);
+    });
+
+    document.getElementById("riwayatSection").style.display = "block";
+}
+
+
+// ====== Integrasi ke tombol checkout ======
+document.getElementById("checkoutBtn").addEventListener("click", function() {
+    let total = document.getElementById("total").innerText;
+
+    if (!localStorage.getItem("userLogin")) {
+        alert("Login terlebih dahulu sebelum melakukan pembelian.");
+        return;
+    }
+
+    alert("Pembayaran berhasil!");
+    simpanRiwayat(total);
+    showRiwayat();
+});
+</script>
+
 <script>
 document.getElementById("formSaran").addEventListener("submit", function(e){
     e.preventDefault();
